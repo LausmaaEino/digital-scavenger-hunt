@@ -1,0 +1,77 @@
++------------------+
+|      Event       |
++------------------+
+| PK id            |
+| name             |
+| start_time       |
+| end_time         |
++------------------+
+          |
+          | 1
+          |
+          | N
++------------------+
+|      Team        |
++------------------+
+| PK id            |
+| FK event_id      |
+| name             |
+| points           |
++------------------+
+          |
+      +---+--------------+
+      |                  |
+    1 |                  | N
+      |                  |
+      N                  N
++-----------+   +------------------+
+|   User    |   |    TeamTask      |
++-----------+   +------------------+
+| PK id     |   | PK id            |
+| FK team_id|   | FK team_id       |
+| name      |   | FK task_id       |
+| qr_code   |   | task_order       |
++-----------+   | status           |
+                | started_at       |
+                | completed_at     |
+                | points_awarded   |
+                +------------------+
+                         |
+                         | N
+                         |
+                         | 1
+                +------------------+
+                |      Task        |
+                +------------------+
+                | PK id            |
+                | FK event_id      |
+                | title            |
+                | description      |
+                | answer           |
+                | points           |
+                | task_type        |
+                +------------------+
+                         |
+                         | 1
+                         |
+                         | N
+                +------------------+
+                |   Submission     |
+                +------------------+
+                | PK id            |
+                | FK team_task_id  |
+                | FK user_id       |
+                | answer           |
+                | is_correct       |
+                | submitted_at     |
+                +------------------+
+
+
+
+
+TeamTask.status
+
+NOT_STARTED
+IN_PROGRESS
+COMPLETED
+SKIPPED
